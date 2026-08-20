@@ -61,6 +61,10 @@ export default function HomePage() {
   };
 
   const handleSpecialtyClick = (spec) => {
+    if (!user) {
+      navigate('/login');
+      return;
+    }
     navigate(`/doctors?specialization=${encodeURIComponent(spec)}`);
   };
 

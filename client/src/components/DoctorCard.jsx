@@ -89,7 +89,7 @@ export default function DoctorCard({ doctor }) {
         <Link to={`/doctors/${doctor.id}`} className="btn btn-secondary" style={{ flex: 1, fontSize: '0.85rem' }}>
           View Profile
         </Link>
-        <Link to={`/doctors/${doctor.id}?book=true`} className="btn btn-primary" style={{ flex: 1, fontSize: '0.85rem' }}>
+        <Link to={`/book/${doctor.id}`} className="btn btn-primary" style={{ flex: 1, fontSize: '0.85rem' }}>
           <Calendar size={14} /> Book Slot
         </Link>
       </div>

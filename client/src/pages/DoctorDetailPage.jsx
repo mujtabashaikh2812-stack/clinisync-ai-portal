@@ -40,7 +40,7 @@ export default function DoctorDetailPage() {
     return (
       <div className="dashboard-container">
         <div className="alert alert-danger" style={{ marginTop: '2rem' }}>
-          <strong>Error:</strong> {error || 'Doctor not found.'}
+          <strong>Error:</strong> {error || 'Doctor profile not found.'}
         </div>
         <Link to="/doctors" className="btn btn-secondary" style={{ marginTop: '1rem' }}>
           <ArrowLeft size={16} /> Back to Doctor Search
@@ -73,9 +73,13 @@ export default function DoctorDetailPage() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '1.1rem', fontWeight: 700, color: '#b45309', justifyContent: 'flex-end' }}>
               <Star size={18} fill="#b45309" /> {Number(doctor.ratingAvg || 0).toFixed(1)} ({doctor.ratingCount || 0} reviews)
             </div>
-            <p style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '0.4rem' }}>
+            <p style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '0.4rem', marginBottom: '1rem' }}>
               ${Number(doctor.fee).toFixed(2)} <span style={{ fontSize: '0.85rem', fontWeight: 400, color: 'var(--text-muted)' }}>/ visit</span>
             </p>
+
+            <Link to={`/book/${doctor.id}`} className="btn btn-primary" style={{ padding: '0.65rem 1.5rem' }}>
+              <Calendar size={16} /> Book Appointment Slot
+            </Link>
           </div>
         </div>
 
