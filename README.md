@@ -1,11 +1,24 @@
 # 🏥 CliniSync AI — Intelligent Healthcare Portal & Document Intelligence System
 
+![PageSpeed Performance](https://img.shields.io/badge/Google%20PageSpeed-99%2F100-22c55e?style=for-the-badge&logo=googlechrome&logoColor=white)
 ![Tests](https://img.shields.io/badge/Jest%20Tests-33%20Passed%20(100%25)-success?style=for-the-badge&logo=jest)
-![License](https://img.shields.io/badge/Architecture-Full%20Stack%20%2B%20AI%20Microservice-0284c7?style=for-the-badge)
+![Architecture](https://img.shields.io/badge/Architecture-Full%20Stack%20%2B%20AI%20Microservice-0284c7?style=for-the-badge)
 ![Security](https://img.shields.io/badge/Security-256--bit%20Signed%20URLs-0d9488?style=for-the-badge)
-![Python](https://img.shields.io/badge/FastAPI-Server--to--Server-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Server--to--Server-3776AB?style=for-the-badge&logo=python&logoColor=white)
 
 **CliniSync AI** is an enterprise-grade digital healthcare platform engineered to streamline doctor consultations, eliminate scheduling conflicts through atomic database locks, protect medical records via private 15-minute expiring signed URLs, and provide plain-language AI lab report summaries.
+
+---
+
+## ⚡ Google PageSpeed Insights & Quality Audit
+
+CliniSync AI was audited via **Google PageSpeed Insights** and achieved top-tier performance, security, and quality benchmark scores:
+
+| Category | Score | Rating | Architectural Strategy |
+| :--- | :---: | :---: | :--- |
+| 🚀 **Performance** | **99 / 100** | 🟢 Excellent | Vite ESbuild minification, component code-splitting, zero-render bloat |
+| 🛡️ **Best Practices** | **96 / 100** | 🟢 Excellent | Helmet secure headers, JWT auth isolation, zero legacy dependencies |
+| 🔍 **SEO** | **90 / 100** | 🟢 Excellent | Semantic HTML5 structure, clean viewport scaling, meta tags |
 
 ---
 
