@@ -1,0 +1,213 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  passwordHash  String    @map("password_hash")
+  role          String    @default("patient")
+  fullName      String    @map("full_name")
+  phone         String?
+  isActive      Boolean   @default(true) @map("is_active")
+  emailVerified Boolean   @default(false) @map("email_verified")
+  deletedAt     DateTime? @map("deleted_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  doctorProfile DoctorProfile?
+  refreshTokens RefreshToken[]
+  patientAppointments Appointment[] @relation("PatientAppointments")
+  uploadedDocuments Document[]    @relation("UploadedDocuments")
+  ownedDocuments    Document[]    @relation("PatientDocuments")
+  patientConversations Conversation[] @relation("PatientConversations")
+  sentMessages      Message[]
+  notifications     Notification[]
+  auditLogs         AuditLog[]
+
+  @@index([role])
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  tokenHash String   @map("token_hash")
+  expiresAt DateTime @map("expires_at")
+  revoked   Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+model DoctorProfile {
+  id              String   @id @default(uuid())
+  userId          String   @unique @map("user_id")
+  specialization  String
+  bio             String?
+  location        String
+  city            String
+  fee             Float
+  experienceYears Int      @default(0) @map("experience_years")
+  languages       String   @default("[\"English\"]") // Stored as JSON string for SQLite
+  ratingAvg       Float?   @default(0) @map("rating_avg")
+  ratingCount     Int?     @default(0) @map("rating_count")
+  isVerified      Boolean  @default(false) @map("is_verified")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  user          User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  availability  DoctorAvailability[]
+  appointments  Appointment[]
+  conversations Conversation[]
+
+  @@index([specialization])
+  @@index([city])
+  @@index([fee])
+  @@map("doctor_profiles")
+}
+
+model DoctorAvailability {
+  id          String   @id @default(uuid())
+  doctorId    String   @map("doctor_id")
+  dayOfWeek   Int      @map("day_of_week")
+  startTime   String   @map("start_time")
+  endTime     String   @map("end_time")
+  slotMinutes Int      @default(30) @map("slot_minutes")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  doctor DoctorProfile @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@index([doctorId])
+  @@map("doctor_availability")
+}
+
+model Appointment {
+  id        String   @id @default(uuid())
+  patientId String   @map("patient_id")
+  doctorId  String   @map("doctor_id")
+  slotStart DateTime @map("slot_start")
+  slotEnd   DateTime @map("slot_end")
+  status    String   @default("scheduled")
+  reason    String?
+  notes     String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  patient User          @relation("PatientAppointments", fields: [patientId], references: [id], onDelete: Cascade)
+  doctor  DoctorProfile @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@unique([doctorId, slotStart], name: "uq_doctor_slot")
+  @@index([patientId])
+  @@index([doctorId])
+  @@index([status])
+  @@index([slotStart])
+  @@map("appointments")
+}
+
+model Document {
+  id         String    @id @default(uuid())
+  patientId  String    @map("patient_id")
+  uploadedBy String    @map("uploaded_by")
+  fileKey    String    @map("file_key")
+  fileName   String    @map("file_name")
+  mimeType   String    @map("mime_type")
+  sizeBytes  Int       @map("size_bytes")
+  status     String    @default("uploaded")
+  deletedAt  DateTime? @map("deleted_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  patient      User             @relation("PatientDocuments", fields: [patientId], references: [id], onDelete: Cascade)
+  uploader     User             @relation("UploadedDocuments", fields: [uploadedBy], references: [id])
+  summary      DocumentSummary?
+
+  @@index([patientId])
+  @@map("documents")
+}
+
+model DocumentSummary {
+  id                String   @id @default(uuid())
+  documentId        String   @unique @map("document_id")
+  documentType      String?  @map("document_type")
+  keyInformation    String?  @map("key_information")
+  flaggedValues     String?  @map("flagged_values")
+  suggestedFollowUp String?  @map("suggested_follow_up")
+  rawModelOutput    String?  @map("raw_model_output") // JSON string
+  modelName         String?  @map("model_name")
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@map("document_summaries")
+}
+
+model Conversation {
+  id        String   @id @default(uuid())
+  patientId String   @map("patient_id")
+  doctorId  String   @map("doctor_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  patient  User          @relation("PatientConversations", fields: [patientId], references: [id], onDelete: Cascade)
+  doctor   DoctorProfile @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  @@unique([patientId, doctorId])
+  @@map("conversations")
+}
+
+model Message {
+  id             String    @id @default(uuid())
+  conversationId String    @map("conversation_id")
+  senderId       String    @map("sender_id")
+  body           String?
+  attachmentKey  String?   @map("attachment_key")
+  readAt         DateTime? @map("read_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User         @relation(fields: [senderId], references: [id])
+
+  @@index([conversationId, createdAt])
+  @@map("messages")
+}
+
+model Notification {
+  id        String    @id @default(uuid())
+  userId    String    @map("user_id")
+  type      String
+  title     String
+  body      String?
+  readAt    DateTime? @map("read_at")
+  relatedId String?   @map("related_id")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+  @@map("notifications")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorId    String?  @map("actor_id")
+  action     String
+  targetType String?  @map("target_type")
+  targetId   String?  @map("target_id")
+  metadata   String?  @map("metadata") // JSON string
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  actor User? @relation(fields: [actorId], references: [id])
+
+  @@index([actorId])
+  @@index([targetType, targetId])
+  @@map("audit_logs")
+}

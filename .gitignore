@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+ai-service/venv/
+ai-service/__pycache__/
+*.pyc
+
+# Production Builds
+dist/
+client/dist/
+build/
+
+# Environment Variables
+.env
+server/.env
+client/.env
+*.env.local
+
+# Database & Uploads
+server/prisma/*.db
+server/prisma/*.db-journal
+server/uploads/private/*
+!server/uploads/private/.gitkeep
+
+# Operating System & IDE Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
