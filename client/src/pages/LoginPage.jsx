@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { AlertCircle, LogIn, UserCheck, Stethoscope, ShieldCheck } from 'lucide-react';
+import { AlertCircle, LogIn } from 'lucide-react';
 
 export default function LoginPage() {
   const { login, authError, setAuthError } = useAuth();
@@ -37,24 +37,9 @@ export default function LoginPage() {
     }
   };
 
-  const handleDemoLogin = async (demoEmail, demoPassword) => {
-    setEmail(demoEmail);
-    setPassword(demoPassword);
-    setAuthError(null);
-    setLoading(true);
-    try {
-      await login(demoEmail, demoPassword);
-      navigate('/dashboard');
-    } catch (err) {
-      // Handled by AuthContext
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <div className="auth-page">
-      <div className="auth-card" style={{ maxWidth: '440px' }}>
+      <div className="auth-card">
         <h1 className="auth-title">Welcome Back</h1>
         <p className="auth-subtitle">Sign in to your Healthcare Portal account</p>
 
@@ -64,44 +49,6 @@ export default function LoginPage() {
             <span>{authError}</span>
           </div>
         )}
-
-        {/* Quick Demo Shortcuts */}
-        <div style={{ backgroundColor: 'var(--bg-color)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius)', padding: '1rem', marginBottom: '1.25rem' }}>
-          <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', display: 'block', marginBottom: '0.5rem' }}>
-            ⚡ QUICK DEMO ONE-CLICK LOGIN:
-          </span>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.5rem' }}>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              style={{ fontSize: '0.75rem', padding: '0.4rem 0.2rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px' }}
-              onClick={() => handleDemoLogin('patient@example.com', 'Password123!')}
-              disabled={loading}
-            >
-              <UserCheck size={14} color="var(--primary-color)" /> Patient
-            </button>
-
-            <button
-              type="button"
-              className="btn btn-secondary"
-              style={{ fontSize: '0.75rem', padding: '0.4rem 0.2rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px' }}
-              onClick={() => handleDemoLogin('dr.cardio@example.com', 'Password123!')}
-              disabled={loading}
-            >
-              <Stethoscope size={14} color="var(--secondary-color)" /> Doctor
-            </button>
-
-            <button
-              type="button"
-              className="btn btn-secondary"
-              style={{ fontSize: '0.75rem', padding: '0.4rem 0.2rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px' }}
-              onClick={() => handleDemoLogin('admin@example.com', 'Password123!')}
-              disabled={loading}
-            >
-              <ShieldCheck size={14} color="var(--warning-color)" /> Admin
-            </button>
-          </div>
-        </div>
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
