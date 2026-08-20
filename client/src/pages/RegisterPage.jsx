@@ -134,28 +134,71 @@ export default function RegisterPage() {
           </div>
         )}
 
-        <div className="role-selector" style={{ marginBottom: '1.5rem' }}>
+        {/* Full Width Segmented Role Selector */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: '0.5rem',
+            backgroundColor: '#f1f5f9',
+            padding: '0.35rem',
+            borderRadius: '14px',
+            border: '1px solid #e2e8f0',
+            marginBottom: '1.75rem',
+          }}
+        >
           <button
             type="button"
-            className={`role-btn ${role === 'patient' ? 'active' : ''}`}
             onClick={() => {
               setRole('patient');
               setAuthError(null);
             }}
+            style={{
+              backgroundColor: role === 'patient' ? '#ffffff' : 'transparent',
+              color: role === 'patient' ? 'var(--primary-color)' : 'var(--text-muted)',
+              fontWeight: role === 'patient' ? 700 : 600,
+              boxShadow: role === 'patient' ? '0 4px 12px rgba(0,0,0,0.06)' : 'none',
+              borderRadius: '10px',
+              padding: '0.7rem 1rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.5rem',
+              border: 'none',
+              fontSize: '0.95rem',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+            }}
           >
-            <UserCheck size={18} style={{ display: 'block', margin: '0 auto 0.2rem' }} />
-            Patient
+            <UserCheck size={18} color={role === 'patient' ? 'var(--primary-color)' : 'var(--text-muted)'} />
+            <span>Register as Patient</span>
           </button>
+
           <button
             type="button"
-            className={`role-btn ${role === 'doctor' ? 'active' : ''}`}
             onClick={() => {
               setRole('doctor');
               setAuthError(null);
             }}
+            style={{
+              backgroundColor: role === 'doctor' ? '#ffffff' : 'transparent',
+              color: role === 'doctor' ? 'var(--secondary-color)' : 'var(--text-muted)',
+              fontWeight: role === 'doctor' ? 700 : 600,
+              boxShadow: role === 'doctor' ? '0 4px 12px rgba(0,0,0,0.06)' : 'none',
+              borderRadius: '10px',
+              padding: '0.7rem 1rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.5rem',
+              border: 'none',
+              fontSize: '0.95rem',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+            }}
           >
-            <Stethoscope size={18} style={{ display: 'block', margin: '0 auto 0.2rem' }} />
-            Doctor
+            <Stethoscope size={18} color={role === 'doctor' ? 'var(--secondary-color)' : 'var(--text-muted)'} />
+            <span>Register as Doctor</span>
           </button>
         </div>
 
