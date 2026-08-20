@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { AlertCircle, UserPlus, UserCheck, Stethoscope } from 'lucide-react';
+import { AlertCircle, UserPlus, UserCheck, Stethoscope, HeartPulse, Mail, Lock, User, Phone } from 'lucide-react';
 
 export default function RegisterPage() {
   const { register, authError, setAuthError } = useAuth();
@@ -77,10 +77,55 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="auth-page">
-      <div className="auth-card" style={{ maxWidth: role === 'doctor' ? '560px' : '480px' }}>
-        <h1 className="auth-title">Create Account</h1>
-        <p className="auth-subtitle">Join the Healthcare Portal to manage care</p>
+    <div
+      className="auth-page"
+      style={{
+        background: 'radial-gradient(circle at 50% 20%, #0369a1 0%, #0f172a 60%, #070e1b 100%)',
+        minHeight: 'calc(100vh - 65px)',
+        position: 'relative',
+        overflow: 'hidden',
+        margin: '-1rem -1rem 0 -1rem',
+        padding: '3rem 1rem',
+      }}
+    >
+      {/* Ambient Radial Lights */}
+      <div style={{ position: 'absolute', top: '-10%', right: '20%', width: '400px', height: '400px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(52, 211, 153, 0.15) 0%, rgba(0,0,0,0) 70%)', pointerEvents: 'none' }} />
+
+      <div
+        className="auth-card"
+        style={{
+          backgroundColor: 'rgba(255, 255, 255, 0.96)',
+          backdropFilter: 'blur(20px)',
+          border: '1px solid rgba(255, 255, 255, 0.4)',
+          borderRadius: '20px',
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',
+          maxWidth: role === 'doctor' ? '580px' : '480px',
+          position: 'relative',
+          zIndex: 2,
+        }}
+      >
+        {/* Brand Header Badge */}
+        <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
+          <div
+            style={{
+              width: '52px',
+              height: '52px',
+              borderRadius: '14px',
+              backgroundColor: '#e0f2fe',
+              color: 'var(--primary-color)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              margin: '0 auto 1rem',
+              boxShadow: '0 4px 12px rgba(2, 132, 199, 0.2)',
+            }}
+          >
+            <HeartPulse size={28} />
+          </div>
+
+          <h1 className="auth-title" style={{ fontSize: '1.75rem', fontWeight: 800 }}>Create Account</h1>
+          <p className="auth-subtitle" style={{ margin: 0 }}>Join the Healthcare Portal ecosystem</p>
+        </div>
 
         {authError && (
           <div className="alert alert-danger">
@@ -89,7 +134,7 @@ export default function RegisterPage() {
           </div>
         )}
 
-        <div className="role-selector">
+        <div className="role-selector" style={{ marginBottom: '1.5rem' }}>
           <button
             type="button"
             className={`role-btn ${role === 'patient' ? 'active' : ''}`}
@@ -117,59 +162,75 @@ export default function RegisterPage() {
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label className="form-label">Full Name</label>
-            <input
-              type="text"
-              className="form-control"
-              placeholder={role === 'doctor' ? 'Dr. Sarah Connor' : 'Jane Doe'}
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              disabled={loading}
-            />
+            <div style={{ display: 'flex', alignItems: 'center', backgroundColor: '#ffffff', borderRadius: 'var(--radius)', border: '1px solid var(--border-color)', padding: '0 0.85rem' }}>
+              <User size={18} color="var(--text-muted)" style={{ marginRight: '0.5rem', flexShrink: 0 }} />
+              <input
+                type="text"
+                className="form-control"
+                placeholder={role === 'doctor' ? 'Dr. Sarah Connor' : 'Jane Doe'}
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                disabled={loading}
+                style={{ border: 'none', boxShadow: 'none', padding: '0.75rem 0' }}
+              />
+            </div>
             {fieldErrors.fullName && <p className="form-error">{fieldErrors.fullName}</p>}
           </div>
 
           <div className="form-group">
             <label className="form-label">Email Address</label>
-            <input
-              type="email"
-              className="form-control"
-              placeholder="user@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              disabled={loading}
-            />
+            <div style={{ display: 'flex', alignItems: 'center', backgroundColor: '#ffffff', borderRadius: 'var(--radius)', border: '1px solid var(--border-color)', padding: '0 0.85rem' }}>
+              <Mail size={18} color="var(--text-muted)" style={{ marginRight: '0.5rem', flexShrink: 0 }} />
+              <input
+                type="email"
+                className="form-control"
+                placeholder="user@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={loading}
+                style={{ border: 'none', boxShadow: 'none', padding: '0.75rem 0' }}
+              />
+            </div>
             {fieldErrors.email && <p className="form-error">{fieldErrors.email}</p>}
           </div>
 
           <div className="form-group">
             <label className="form-label">Password (min 8 characters)</label>
-            <input
-              type="password"
-              className="form-control"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              disabled={loading}
-            />
+            <div style={{ display: 'flex', alignItems: 'center', backgroundColor: '#ffffff', borderRadius: 'var(--radius)', border: '1px solid var(--border-color)', padding: '0 0.85rem' }}>
+              <Lock size={18} color="var(--text-muted)" style={{ marginRight: '0.5rem', flexShrink: 0 }} />
+              <input
+                type="password"
+                className="form-control"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={loading}
+                style={{ border: 'none', boxShadow: 'none', padding: '0.75rem 0' }}
+              />
+            </div>
             {fieldErrors.password && <p className="form-error">{fieldErrors.password}</p>}
           </div>
 
           <div className="form-group">
             <label className="form-label">Phone Number (optional)</label>
-            <input
-              type="tel"
-              className="form-control"
-              placeholder="+1 555-0199"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              disabled={loading}
-            />
+            <div style={{ display: 'flex', alignItems: 'center', backgroundColor: '#ffffff', borderRadius: 'var(--radius)', border: '1px solid var(--border-color)', padding: '0 0.85rem' }}>
+              <Phone size={18} color="var(--text-muted)" style={{ marginRight: '0.5rem', flexShrink: 0 }} />
+              <input
+                type="tel"
+                className="form-control"
+                placeholder="+1 555-0199"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                disabled={loading}
+                style={{ border: 'none', boxShadow: 'none', padding: '0.75rem 0' }}
+              />
+            </div>
           </div>
 
           {role === 'doctor' && (
             <>
               <hr style={{ border: 'none', borderTop: '1px solid var(--border-color)', margin: '1.5rem 0' }} />
-              <h3 style={{ fontSize: '1rem', marginBottom: '1rem', color: 'var(--primary-color)' }}>
+              <h3 style={{ fontSize: '1rem', marginBottom: '1rem', color: 'var(--primary-color)', fontWeight: 700 }}>
                 Doctor Profile Details
               </h3>
 
@@ -258,7 +319,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             className="btn btn-primary"
-            style={{ width: '100%', marginTop: '1rem' }}
+            style={{ width: '100%', marginTop: '1.25rem', padding: '0.8rem', fontSize: '1rem', borderRadius: '12px' }}
             disabled={loading}
           >
             {loading ? (
@@ -271,8 +332,8 @@ export default function RegisterPage() {
           </button>
         </form>
 
-        <p style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-          Already have an account? <Link to="/login" style={{ color: 'var(--primary-color)', fontWeight: 600 }}>Sign In</Link>
+        <p style={{ textAlign: 'center', marginTop: '1.75rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+          Already have an account? <Link to="/login" style={{ color: 'var(--primary-color)', fontWeight: 700, textDecoration: 'none' }}>Sign In</Link>
         </p>
       </div>
     </div>
